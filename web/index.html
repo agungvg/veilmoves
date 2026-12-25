@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VeilMoves — Private Moves, Public Memes</title><style>
+:root{--bg:#0d0f12;--card:#161a20;--ink:#e8e6df;--mut:#9aa3ad;--acc:#f0b90b;--ok:#3fb96f;--warn:#e0a63c;--bad:#e05252}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:880px;margin:0 auto;padding:28px 18px 56px}h1{font-size:34px;margin:8px 0 4px}h2{font-size:19px;margin:26px 0 8px}
+.sub{color:var(--mut)}.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid #232a33;border-radius:12px;padding:16px}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600}
+.allow{background:#12351f;color:var(--ok)}.warn{background:#3a2c10;color:var(--warn)}.block{background:#3a1515;color:var(--bad)}
+code{color:var(--acc);word-break:break-all}ul{margin:6px 0;padding-left:18px}footer{color:var(--mut);font-size:13px;margin-top:32px}
+</style></head><body><main>
+<img src="../assets/logo.svg" alt="VeilMoves logo" width="56" height="56">
+<h1>VeilMoves</h1><p class="sub">Private Moves, Public Memes — privacy-aware launch &amp; trading guardrails for AI agents on Four.meme (BNB Chain). Intent stays private until reveal; dev-buy and tax stay public and capped.</p>
+<h2>Guardrail verdicts (sample intents)</h2><div class="grid">
+<div class="card"><span class="badge allow">ALLOW</span><p>Launch VEIL, dev buy 3%, tax 1%, 0.2 BNB — disclosure duties attached.</p></div>
+<div class="card"><span class="badge block">BLOCK</span><p>Dev buy 20% / tax 10% / 2 BNB — insider allocation + cap violations.</p></div>
+<div class="card"><span class="badge warn">WARN</span><p>Unannounced buy 5s after launch — sniper-window fairness flag.</p></div></div>
+<h2>What stays private · what is public · how to verify</h2><div class="grid">
+<div class="card"><strong>Private</strong><ul><li>Intent size + timing until reveal</li><li>Agent↔wallet linkage (commitment only)</li><li>Recipient until execution</li></ul></div>
+<div class="card"><strong>Public</strong><ul><li>Token metadata + tax config</li><li>Dev-buy % (disclosed, capped)</li><li>Settled on-chain trades</li></ul></div>
+<div class="card"><strong>Verify</strong><ul><li>Recompute salted SHA-256 commitment</li><li>Read TokenManager2 on BSC</li><li>Compare disclosed config vs create tx</li></ul></div></div>
+<h2>Honest limits</h2><p class="sub">Commitments are salted hashes, not zero-knowledge. Four.meme's API is browser-session gated (403 server-side, verified) and createArg is server-signed — the platform sees metadata pre-launch. No signer exists in this codebase; nothing here can launch a token. Curve simulation is labeled simulated, never settlement.</p>
+<footer>VeilMoves · BNB Privacy Hackathon, Four.meme track · MIT · TokenManager2 <code>0x5c952063c7fc8610FFDB798152D69F0B9550762b</code></footer>
+</main></body></html>

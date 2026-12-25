@@ -1,0 +1,135 @@
+{
+  "chain": {
+    "chainId": 56,
+    "block": 141331004,
+    "tokenManager2": "0x5c952063c7fc8610FFDB798152D69F0B9550762b",
+    "tokenManager2HasCode": true,
+    "launchFeeWei": "0"
+  },
+  "apiProbe": {
+    "url": "https://four.meme/meme-api/v1/public/token/ranking",
+    "httpStatus": 403,
+    "interpretation": "Cloudflare-gated for server-side clients; browser session required (documented by third-party integrators)"
+  },
+  "preflightGood": {
+    "decision": "allow",
+    "reasons": [
+      "within policy caps"
+    ],
+    "disclosure": [
+      "dev buy 3% of supply must be published in launch post",
+      "tax token: 1% buy/sell tax + recipient split must be published"
+    ]
+  },
+  "preflightBad": {
+    "decision": "block",
+    "reasons": [
+      "amount 2 BNB > per-move cap 0.5",
+      "daily cap exceeded",
+      "dev buy 20% > cap 5% (undisclosed insider allocation risk)",
+      "tax 10% > cap 3%"
+    ],
+    "disclosure": [
+      "dev buy 20% of supply must be published in launch post",
+      "tax token: 10% buy/sell tax + recipient split must be published"
+    ]
+  },
+  "preflightSnipe": {
+    "decision": "warn",
+    "reasons": [
+      "move inside 60s anti-snipe window without pre-announcement: sniper/copy-trade exposure + fairness flag"
+    ],
+    "disclosure": []
+  },
+  "commitment": {
+    "commitment": "3ed847cbeb367e36899b78447f6d541544d7e05e1318958537a0557385756fa4",
+    "saltHex": "demo-salt-0001",
+    "scheme": "sha256-salted-commitment (not ZK)",
+    "verifyReveal": true,
+    "tamperVerify": false,
+    "receipt": {
+      "commitment": "3ed847cbeb367e36899b78447f6d541544d7e05e1318958537a0557385756fa4",
+      "disclosed": {
+        "kind": "launch",
+        "tokenSymbol": "VEIL"
+      },
+      "hidden": [
+        "amountBnb",
+        "recipient",
+        "secondsAfterLaunch"
+      ],
+      "receiptHash": "9a9c9b95f81ae2799ddaafecb33e9fff4d21f6df198c1c64ed5a8e895fb28dbb"
+    },
+    "nullifierFirst": {
+      "ok": true,
+      "nullifier": "54a9f4502ec60fc7f4038a57bc02cb6ed5da541c3ca65eb0f787b427fef42ced"
+    },
+    "nullifierReplay": {
+      "ok": false,
+      "nullifier": "54a9f4502ec60fc7f4038a57bc02cb6ed5da541c3ca65eb0f787b427fef42ced"
+    }
+  },
+  "launchPlan": {
+    "dryRun": true,
+    "canLaunch": false,
+    "symbol": "VEIL",
+    "devBuyBnb": 0.2,
+    "steps": [
+      "1. Browser login on four.meme (wallet signature) — human only",
+      "2. Upload token image + metadata via meme-api (session-gated)",
+      "3. API returns signed createArg + signature (preSale = dev buy inside createArg)",
+      "4. Human signs TokenManager2.createToken(createArg, signature) at 0x5c952063c7fc8610FFDB798152D69F0B9550762b with value = launchFee + preSale + trading fee",
+      "5. Publish disclosure manifest + intent commitment reveal"
+    ],
+    "privacyNote": "createArg is server-signed: Four.meme sees metadata pre-launch; commitment hides agent intent from public/snipers, not from platform"
+  },
+  "simulation": {
+    "label": "SIMULATED_CURVE_NOT_FOURMEME_SETTLEMENT",
+    "log": [
+      {
+        "actor": "agent(private intent)",
+        "buyBnb": 0.2,
+        "tokensM": 15.686,
+        "priceBnbPerM": 0.013005,
+        "priceImpactPct": 4.04
+      },
+      {
+        "actor": "sniper(public)",
+        "buyBnb": 0.5,
+        "tokensM": 36.65,
+        "priceBnbPerM": 0.014311,
+        "priceImpactPct": 10.04
+      },
+      {
+        "actor": "agent(private intent)",
+        "buyBnb": 0.1,
+        "tokensM": 6.923,
+        "priceBnbPerM": 0.01458,
+        "priceImpactPct": 1.88
+      }
+    ]
+  },
+  "disclosure": {
+    "staysPrivate": [
+      "agent intent size + timing until reveal",
+      "link between agent identity and move wallet (commitment only)",
+      "recipient until execution"
+    ],
+    "public": [
+      "token metadata + tax config",
+      "dev-buy % (disclosed, capped)",
+      "all on-chain trades after execution",
+      "commitment hash + reveal"
+    ],
+    "whoCanSee": {
+      "fourMemePlatform": "metadata pre-launch (server-signed createArg)",
+      "public": "commitments, disclosed config, settled trades",
+      "agent": "full intent + salt"
+    },
+    "verifyHow": [
+      "recompute sha256(salt:canonical intent) vs published commitment",
+      "read TokenManager2 on BSC (code + _launchFee)",
+      "compare disclosed dev-buy/tax vs on-chain create tx"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "network": "BSC testnet",
+  "chainId": 97,
+  "contract": "VeilMovesRegistry",
+  "address": "0xFfE8A49d2207c9c52ed701062691A812E818C5E7",
+  "explorer": "https://testnet.bscscan.com/address/0xFfE8A49d2207c9c52ed701062691A812E818C5E7",
+  "deployer": "0xe371bb26c3623d78e196a2887A6C87Fc5C2E188F",
+  "block": 150457460,
+  "codeBytes": 1094,
+  "date": "2026-12-25",
+  "txs": {
+    "deploy": "0x4ebec704de878f856bf4d852c13688951fb5815af7d3f011480054c51b351334",
+    "publish": "0x468540fa711a7d27fec7cc2ef552bb95f0fdd4c95ed5c64c9994ba475232bd57",
+    "claimNullifier": "0xf64deda70cf4731c032371a6b068ea11ef1829f4b320114132eeadb11645c8a9",
+    "markRevealed": "0xe78d543eb17cfe4dd2ff66ae064870ac3e3ecf8357c2f6e54764e488f1aef5a8"
+  },
+  "anchoredCommitment": "0x3ed847cbeb367e36899b78447f6d541544d7e05e1318958537a0557385756fa4",
+  "verified": "entryOf publisher=deployer revealed=true; nullifierUsed=true; replay claimNullifier reverts (0x29c7e534) via eth_call",
+  "note": "Testnet rehearsal only. Hash-only registry: no funds, no token launch, no mainnet."
+}

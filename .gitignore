@@ -1,0 +1,9 @@
+node_modules/
+dist/
+cache/
+out-forge/
+broadcast/
+docs/demo.mp4
+.env
+*.key
+.deployer.txt
