@@ -1,13 +1,14 @@
 # VeilMoves — HackQuest Submission Draft (Four.meme track)
 
-Status: DRAFT — not submitted. Fill the 4 links after owner-approved
-repo publish / website deploy / X post / video upload. No token launched;
+Status: DRAFT — not submitted. Repo published and website deployed
+(owner-approved, 25 Dec 2026); X post and video upload still pending.
+No token launched;
 no mainnet transaction. Deadline 15 Jan 2027 23:59 UTC.
 
-## Required links (placeholders)
+## Required links
 
-1. Codebase: `TODO https://github.com/agungvg/veilmoves`
-2. Website demo: `TODO https://veilmoves.vercel.app`
+1. Codebase: https://github.com/agungvg/veilmoves
+2. Website demo: https://veilmoves.vercel.app
 3. X thread/article: `TODO https://x.com/Agv992/status/...`
 4. Video (2–3 min): `TODO upload docs/demo.mp4 (YouTube/X) and paste link`
 
@@ -95,4 +96,4 @@ M3 ZK eligibility module · M4 hosted verification badge/API.
 
 6/ Anchored on BSC testnet: registry 0xFfE8A49d…18C5E7 — commitment published, nullifier claimed, reveal marked, replay reverts on-chain. Plus an MCP server (7 tools) so agent stacks drop it in.
 
-7/ No signer in the codebase — nothing here can launch a token; a human signs the Four.meme create. Built for the BNB Privacy Hackathon Four.meme track. Code: TODO · Demo: TODO · Video: TODO
+7/ No signer in the codebase — nothing here can launch a token; a human signs the Four.meme create. Built for the BNB Privacy Hackathon Four.meme track. Code: https://github.com/agungvg/veilmoves · Demo: https://veilmoves.vercel.app · Video: TODO
